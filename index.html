@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BREAKER'S — Valeria Carmona</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO BREAKER'S — VALERIA CARMONA
+       100% AUTOCONTENIDO • SOLO LECTURA • RUTINA 100dvh SIN DESLIZAR
+       ========================================================================== */
+    :root {
+      --bg-base: #07090F;
+      --surface-1: #111623;
+      --surface-2: #171E2E;
+      --surface-3: #1E273B;
+
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-specular: rgba(255, 255, 255, 0.14);
+
+      --text-white: #F8FAFC;
+      --text-silver: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+
+      /* Paleta Dinámica Controlada */
+      --lower-blue: #2563EB;
+      --lower-cyan: #38BDF8;
+      --lower-glow: rgba(37, 99, 235, 0.28);
+
+      --upper-indigo: #4F46E5;
+      --upper-violet: #818CF8;
+      --upper-glow: rgba(79, 70, 229, 0.28);
+
+      --rest-amber: #FBBF24;
+      --rest-amber-bg: rgba(251, 191, 36, 0.12);
+      --rest-amber-border: rgba(251, 191, 36, 0.36);
+
+      /* Tokens activos por defecto (Lower) */
+      --day-primary: var(--lower-blue);
+      --day-secondary: var(--lower-cyan);
+      --day-glow: var(--lower-glow);
+
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.45);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Cambio dinámico al seleccionar días Upper (Martes y Jueves) */
+    body.theme-upper {
+      --day-primary: var(--upper-indigo);
+      --day-secondary: var(--upper-violet);
+      --day-glow: var(--upper-glow);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      line-height: 1.32;
+      overflow-x: hidden;
+    }
+
+    /* Pestaña Rutina: 100dvh exactos sin deslizar */
+    body.mode-rutina {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Pestañas Info y Comida: lectura editorial con scroll cómodo */
+    body.mode-editorial {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-y: auto;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background:
+        radial-gradient(ellipse 90% 28% at 50% 0%, var(--day-glow), transparent 72%),
+        linear-gradient(180deg, #0B0F1A 0%, var(--bg-base) 100%);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease;
+    }
+
+    body.mode-rutina .app-shell {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    body.mode-editorial .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: 28px;
+    }
+
+    /* ==========================================================================
+       1. BARRA SUPERIOR COMPACTA CON MARCA Y 3 ICONOS SVG
+       ========================================================================== */
+    .top-header {
+      flex-shrink: 0;
+      background: rgba(11, 15, 26, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      z-index: 30;
+    }
+
+    body.mode-editorial .top-header {
+      position: sticky;
+      top: 0;
+    }
+
+    .top-header::before {
+      content: "";
+      display: block;
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--lower-blue) 0%, var(--lower-cyan) 50%, var(--upper-violet) 100%);
+    }
+
+    .header-bar {
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-block {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--day-secondary);
+      line-height: 1.1;
+      transition: color 0.2s ease;
+    }
+
+    .athlete-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-white);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-group {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-pill {
+      appearance: none;
+      height: 36px;
+      padding: 0 9px;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-specular);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+    }
+
+    .nav-pill:active {
+      transform: scale(0.97);
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(180deg, var(--day-primary) 0%, #1D4ED8 100%);
+      border-color: var(--day-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--text-white);
+      box-shadow: 0 4px 16px var(--day-glow);
+    }
+
+    body.theme-upper .nav-pill.active {
+      background: linear-gradient(180deg, var(--upper-indigo) 0%, #3730A3 100%);
+    }
+
+    /* ==========================================================================
+       2. PESTAÑA "RUTINA" (100dvh SIN DESLIZAR • TARJETAS LIMPIAS)
+       ========================================================================== */
+    .rutina-stage {
+      flex: 1;
+      min-height: 0;
+      padding: 7px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    /* Selector horizontal de 5 días + SÁB-DOM OFF */
+    .days-grid {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+      gap: 5px;
+      align-items: stretch;
+    }
+
+    .day-btn {
+      appearance: none;
+      height: 38px;
+      padding: 2px;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-specular);
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: transform 0.1s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .day-btn:active {
+      transform: scale(0.96);
+    }
+
+    .day-btn .d-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--text-white);
+      line-height: 1;
+    }
+
+    .day-btn .d-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .day-btn[data-type="lower"].active {
+      background: linear-gradient(180deg, var(--lower-blue) 0%, #1D4ED8 100%);
+      border-color: var(--lower-cyan);
+      border-top: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 4px 16px var(--lower-glow);
+    }
+
+    .day-btn[data-type="upper"].active {
+      background: linear-gradient(180deg, var(--upper-indigo) 0%, #3730A3 100%);
+      border-color: var(--upper-violet);
+      border-top: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 4px 16px var(--upper-glow);
+    }
+
+    .day-btn.active .d-code,
+    .day-btn.active .d-sub {
+      color: var(--text-white);
+    }
+
+    .off-badge {
+      height: 38px;
+      padding: 0 7px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .off-badge span:first-child {
+      font-family: var(--font-mono);
+      font-size: 8.8px;
+      font-weight: 900;
+      color: var(--text-muted);
+      line-height: 1.05;
+    }
+
+    .off-badge span:last-child {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 800;
+      color: var(--rest-amber);
+      line-height: 1.05;
+    }
+
+    /* Barra de enfoque del día + botón Calentamiento 6m */
+    .focus-banner {
+      flex-shrink: 0;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-specular);
+      border-left: 3px solid var(--day-secondary);
+      border-radius: 11px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .focus-title {
+      min-width: 0;
+      flex: 1;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .warmup-trigger {
+      appearance: none;
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 10px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.18) 0%, rgba(37, 99, 235, 0.16) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      color: var(--lower-cyan);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.1s ease, background 0.14s ease;
+    }
+
+    body.theme-upper .warmup-trigger {
+      background: linear-gradient(180deg, rgba(129, 140, 248, 0.2) 0%, rgba(79, 70, 229, 0.18) 100%);
+      border-color: rgba(129, 140, 248, 0.52);
+      color: var(--upper-violet);
+    }
+
+    .warmup-trigger:active {
+      transform: scale(0.96);
+    }
+
+    /* Lista flexible de ejercicios con animación staggered slide-up */
+    @keyframes slideUpCard {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .exercises-stack {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ex-card {
+      appearance: none;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-specular);
+      border-radius: 12px;
+      padding: 5px 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.52);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      animation: slideUpCard 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ex-card:nth-child(1) { animation-delay: 0.02s; }
+    .ex-card:nth-child(2) { animation-delay: 0.045s; }
+    .ex-card:nth-child(3) { animation-delay: 0.07s; }
+    .ex-card:nth-child(4) { animation-delay: 0.095s; }
+    .ex-card:nth-child(5) { animation-delay: 0.12s; }
+    .ex-card:nth-child(6) { animation-delay: 0.145s; }
+    .ex-card:nth-child(7) { animation-delay: 0.17s; }
+
+    .ex-card:active {
+      transform: scale(0.985);
+      border-color: var(--day-secondary);
+      background: linear-gradient(180deg, var(--surface-3) 0%, var(--surface-2) 100%);
+    }
+
+    /* Fila Superior: Número + Nombre Grande + Píldora "Detalles ›" */
+    .ex-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .ex-title-left {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ex-idx {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--day-secondary);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-specular);
+      padding: 2px 5px;
+      border-radius: 6px;
+      line-height: 1.1;
+    }
+
+    .ex-name {
+      min-width: 0;
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .details-pill {
+      flex-shrink: 0;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-silver);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-specular);
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    /* Fila Inferior: Series × Reps + Descanso explícito en ámbar + Músculo */
+    .ex-bottom-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ex-pills-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .sets-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--day-secondary);
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      padding: 2px 7px;
+      border-radius: 6px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    body.theme-upper .sets-pill {
+      background: rgba(79, 70, 229, 0.16);
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+
+    .rest-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rest-amber);
+      background: var(--rest-amber-bg);
+      border: 1px solid var(--rest-amber-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .muscle-tag {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    /* Ajuste fino para pantallas compactas (< 690px de alto) */
+    @media (max-height: 690px) {
+      .header-bar {
+        padding: 6px 10px;
+      }
+      .nav-pill {
+        height: 32px;
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+      .rutina-stage {
+        padding: 5px 9px 6px;
+        gap: 4px;
+      }
+      .day-btn, .off-badge {
+        height: 34px;
+      }
+      .focus-banner {
+        padding: 4px 8px;
+      }
+      .exercises-stack {
+        gap: 4px;
+      }
+      .ex-card {
+        padding: 3px 9px;
+        gap: 2.5px;
+      }
+      .ex-name {
+        font-size: 14.5px;
+      }
+      .sets-pill, .rest-pill {
+        font-size: 10.5px;
+        padding: 1.5px 6px;
+      }
+    }
+
+    /* ==========================================================================
+       3. APARTADOS "INFO" Y "COMIDA" (LECTURA EDITORIAL COMODA CON SCROLL)
+       ========================================================================== */
+    .editorial-feed {
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ed-hero {
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-specular);
+      border-left: 3px solid var(--lower-cyan);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ed-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--lower-cyan);
+      margin-bottom: 3px;
+    }
+
+    .ed-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.22;
+    }
+
+    .ed-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .ed-card {
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-specular);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ed-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ed-num {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--lower-cyan);
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .ed-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.25;
+    }
+
+    .ed-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ed-bullets li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 13.5px;
+      color: var(--text-silver);
+      line-height: 1.45;
+    }
+
+    .ed-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--lower-cyan);
+    }
+
+    .ed-bullets li strong {
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .ed-highlight {
+      background: var(--rest-amber-bg);
+      border-left: 3px solid var(--rest-amber);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #FEF3C7;
+      line-height: 1.4;
+    }
+
+    .coach-card {
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-specular);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .coach-brand {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--lower-cyan);
+    }
+
+    .coach-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .coach-tel {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rest-amber);
+    }
+
+    /* ==========================================================================
+       4. MODALES DESPLEGABLES COMPLETOS (CALENTAMIENTO Y DETALLES DE EJERCICIO)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 6, 12, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-conte
